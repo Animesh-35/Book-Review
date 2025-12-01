@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ReadersHub – Book Reviews</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f7;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg, #673ab7, #9575cd);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            background: #4527a0;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 17px;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #673ab7;
+            border-radius: 5px;
+        }
+
+        section {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #4527a0;
+            margin-bottom: 20px;
+        }
+
+        /* GENRE BUTTONS */
+        .genres {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .genre-btn {
+            background: #673ab7;
+            color: white;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .genre-btn:hover {
+            background: #4527a0;
+        }
+
+        /* BOOK CARDS */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .book-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .book-title {
+            font-size: 18px;
+            margin: 10px 0 5px;
+            color: #4527a0;
+            font-weight: bold;
+        }
+
+        .book-author {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .stars {
+            color: #ffa000;
+            margin-bottom: 10px;
+        }
+
+        /* FORM */
+        .form-box {
+            background: white;
+            width: 60%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-box input,
+        .form-box textarea,
+        .form-box select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-btn {
+            background: #673ab7;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .form-btn:hover {
+            background: #4527a0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .book-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-box { width: 80%; }
+        }
+
+        @media (max-width: 600px) {
+            .book-grid { grid-template-columns: 1fr; }
+            nav a { margin: 0 8px; }
+            .form-box { width: 95%; }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>📚 ReadersHub – Book Review Website</header>
+
+<nav>
+    <a href="#genres">Genres</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#add">Add Review</a>
+</nav>
+
+<!-- GENRES SECTION -->
+<section id="genres">
+    <h2>Browse by Genre</h2>
+
+    <div class="genres">
+        <button class="genre-btn">Fiction</button>
+        <button class="genre-btn">Romance</button>
+        <button class="genre-btn">Thriller</button>
+        <button class="genre-btn">Fantasy</button>
+        <button class="genre-btn">Self-Help</button>
+        <button class="genre-btn">Biography</button>
+    </div>
+</section>
+
+<!-- BOOK REVIEWS -->
+<section id="reviews">
+    <h2>Top Book Reviews</h2>
+
+    <div class="book-grid">
+
+        <div class="book-card">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81gepf1eMqL.jpg">
+            <div class="book-title">The Alchemist</div>
+            <div class="book-author">Paulo Coelho</div>
+            <div class="stars">★★★★★</div>
+            <p>A magical story about following your dreams and listening to your heart.</p>
+        </div>
+
+        <div class="book-card">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/71aFt4+OTOL.jpg">
+            <div class="book-title">The Fault In Our Stars</div>
+            <div class="book-author">John Green</div>
+            <div class="stars">★★★★☆</div>
+            <p>A heart-touching romance between two teens battling cancer.</p>
+        </div>
+
+        <div class="book-card">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/91uwocAMtSL.jpg">
+            <div class="book-title">Harry Potter & The Sorcerer's Stone</div>
+            <div class="book-author">J.K. Rowling</div>
+            <div class="stars">★★★★★</div>
+            <p>The beginning of the legendary magical journey at Hogwarts.</p>
+        </div>
+
+        <div class="book-card">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81iqZ2HHD-L.jpg">
+            <div class="book-title">The Hunger Games</div>
+            <div class="book-author">Suzanne Collins</div>
+            <div class="stars">★★★★☆</div>
+            <p>An action-packed dystopian thriller of survival and courage.</p>
+        </div>
+
+        <div class="book-card">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81bsw6fnUiL.jpg">
+            <div class="book-title">Atomic Habits</div>
+            <div class="book-author">James Clear</div>
+            <div class="stars">★★★★★</div>
+            <p> Learn how tiny changes create remarkable results in your life.</p>
+        </div>
+
+        <div class="book-card">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81VStYnDGrL.jpg">
+            <div class="book-title">Becoming</div>
+            <div class="book-author">Michelle Obama</div>
+            <div class="stars">★★★★☆</div>
+            <p>An inspiring memoir of strength, growth, and leadership.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ADD REVIEW FORM -->
+<section id="add">
+    <h2>Add Your Review</h2>
+
+    <div class="form-box">
+        <label>Book Title</label>
+        <input type="text" placeholder="Enter book name">
+
+        <label>Author</label>
+        <input type="text" placeholder="Enter author name">
+
+        <label>Genre</label>
+        <select>
+            <option>Fiction</option>
+            <option>Romance</option>
+            <option>Thriller</option>
+            <option>Fantasy</option>
+            <option>Self-Help</option>
+            <option>Biography</option>
+        </select>
+
+        <label>Your Rating</label>
+        <select>
+            <option>★★★★★</option>
+            <option>★★★★☆</option>
+            <option>★★★☆☆</option>
+            <option>★★☆☆☆</option>
+            <option>★☆☆☆☆</option>
+        </select>
+
+        <label>Your Review</label>
+        <textarea rows="4" placeholder="Write your review here..."></textarea>
+
+        <button class="form-btn">Submit Review</button>
+    </div>
+</section>
+
+<footer style="background:#4527a0;color:white;text-align:center;padding:15px;margin-top:40px;">
+    © 2025 ReadersHub Book Review Platform
+</footer>
+
+</body>
+</html>
